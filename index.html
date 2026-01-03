@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAPGM Construction</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    scroll-behavior: smooth;
+}
+
+/* NAVIGATION */
+nav {
+    background: rgba(0,0,0,0.8);
+    padding: 12px 0;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+nav a {
+    color: #fff;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+nav a:hover { color: #f4b41a; }
+
+/* HERO IMAGE */
+.hero {
+    position: relative;
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.hero-img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    filter: brightness(0.6);
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+
+.hero-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.hero-text h1 {
+    font-size: 48px;
+    margin: 0;
+    color: #f4b41a;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}
+
+.hero-text p {
+    font-size: 20px;
+    margin-top: 10px;
+    text-shadow: 1px 1px 6px rgba(0,0,0,0.7);
+}
+
+/* Sections */
+section {
+    padding: 40px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+h2 { color: #f4b41a; text-align: center; }
+
+/* Services */
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.service {
+    background: rgba(255,255,255,0.12);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Tips & Why Choose Us */
+.tips, .choose-us {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.12);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* Map */
+iframe {
+    width: 100%;
+    height: 350px;
+    border: 0;
+    border-radius: 10px;
+}
+
+/* WhatsApp & Phone Buttons */
+@keyframes wiggleRight {
+    0%,100%{transform:rotate(0deg);}
+    25%{transform:rotate(5deg);}
+    50%{transform:rotate(-5deg);}
+    75%{transform:rotate(5deg);}
+}
+
+@keyframes wiggleLeft {
+    0%,100%{transform:rotate(0deg);}
+    25%{transform:rotate(-5deg);}
+    50%{transform:rotate(5deg);}
+    75%{transform:rotate(-5deg);}
+}
+
+#whatsappBtn, #phoneBtn {
+    position: fixed;
+    right: 20px;
+    background: #25D366;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    z-index: 999;
+    gap: 8px;
+    font-size: 16px;
+}
+
+#whatsappBtn {
+    bottom: 20px;
+    animation: wiggleRight 1s infinite;
+}
+
+#phoneBtn {
+    bottom: 80px;
+    animation: wiggleLeft 1s infinite;
+}
+
+/* Guided Tour */
+#tourBotBtn {
+    position: fixed;
+    bottom: 140px;
+    left: 20px;
+    background: #f4b41a;
+    color: #000;
+    padding: 15px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 999;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+#tourTooltip {
+    position: fixed;
+    bottom: 200px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #203a43;
+    color: #fff;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 16px;
+    z-index: 1000;
+    display: none;
+    max-width: 400px;
+    text-align: center;
+}
+
+.highlight {
+    position: relative;
+    animation: pulseGlow 1.2s infinite;
+    border-radius: 10px;
+    box-shadow: 0 0 15px 5px rgba(244, 180, 26, 0.6);
+}
+
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 10px 2px rgba(244, 180, 26, 0.4); }
+    50% { box-shadow: 0 0 20px 8px rgba(244, 180, 26, 0.6); }
+    100% { box-shadow: 0 0 10px 2px rgba(244, 180, 26, 0.4); }
+}
+
+/* Footer */
+footer {
+    background: rgba(0,0,0,0.75);
+    padding: 20px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Audio controls hidden */
+audio { display: none; }
+</style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" autoplay loop></audio>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="#about">About Us</a>
+    <a href="#services">Our Services</a>
+    <a href="#tips">Tips</a>
+    <a href="#why">Why Choose Us</a>
+    <a href="#map">Map</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<!-- HERO SECTION -->
+<header>
+    <div class="hero">
+        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e" alt="Construction Banner" class="hero-img">
+        <div class="hero-text">
+            <h1>JAPGM Construction</h1>
+            <p>Building Strong • Building Smart • Worldwide</p>
+        </div>
+    </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>About Us</h2>
+    <p>
+        Welcome to <strong>JAPGM Construction</strong> — where vision meets precision.  
+        Founded on the values of <strong>Joy, Alice, Philemon, Grace, and Maurice</strong>, our team brings decades of experience to every project, no matter the scale or complexity.  
+    </p>
+    <p>
+        From sleek residential homes to large-scale commercial and industrial developments, we take your ideas from blueprint to reality with unmatched quality and attention to detail.  
+        Our commitment is simple: <em>Building Strong • Building Smart • Worldwide</em>.
+    </p>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+    <h2>Our Services</h2>
+    <div class="services">
+        <div class="service">Residential Construction</div>
+        <div class="service">Commercial Buildings</div>
+        <div class="service">Industrial Construction</div>
+        <div class="service">Roads & Civil Works</div>
+        <div class="service">Bridges & Flyovers</div>
+        <div class="service">Renovation & Remodeling</div>
+        <div class="service">Interior & Exterior Finishing</div>
+        <div class="service">Roofing & Waterproofing</div>
+        <div class="service">Electrical Installation</div>
+        <div class="service">Plumbing & Drainage</div>
+        <div class="service">Painting & Tiling</div>
+        <div class="service">Landscaping & Outdoor Spaces</div>
+        <div class="service">Swimming Pools & Water Features</div>
+        <div class="service">Structural Engineering</div>
+        <div class="service">HVAC Systems</div>
+        <div class="service">Sustainable / Green Building</div>
+        <div class="service">Project Management</div>
+        <div class="service">Excavation & Earthworks</div>
+        <div class="service">Site Planning & Surveying</div>
+    </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips">
+    <h2>Construction Tips</h2>
+    <div class="tips">
+        <div class="card">Plan Ahead: A detailed blueprint saves time, money, and stress.</div>
+        <div class="card">Use Quality Materials: Durable materials create long-lasting structures.</div>
+        <div class="card">Hire Professionals: Certified experts ensure safety and precision.</div>
+        <div class="card">Go Green: Energy-efficient designs save money and the planet.</div>
+        <div class="card">Maintain Regularly: Prevent costly repairs and prolong your building's life.</div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+    <h2>Why Choose JAPGM</h2>
+    <div class="choose-us">
+        <div class="card">Global Expertise: Our team delivers projects worldwide with precision and reliability.</div>
+        <div class="card">Top Quality: We use the finest materials and proven techniques.</div>
+        <div class="card">On-Time Delivery: We respect your schedule and complete projects promptly.</div>
+        <div class="card">Transparent Communication: We keep you informed every step of the way.</div>
+        <div class="card">Tailored Solutions: Customized designs for residential, commercial, and industrial needs.</div>
+    </div>
+</section>
+
+<!-- MAP -->
+<section id="map">
+    <h2>Our Location</h2>
+    <p style="text-align:center;">
+        📍 <strong>JAPGM Construction</strong><br>
+        Ganda Road, Malindi, Kilifi County, Kenya
+    </p>
+    <iframe src="https://www.google.com/maps?q=Ganda+Road+Malindi+Kilifi+County&output=embed" loading="lazy"></iframe>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p style="text-align:center;">
+        📞 0713899663 | ✉️ mauricelughanje@gmail.com
+    </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 JAPGM Construction. All Rights Reserved.</p>
+    <p>Created by Philemon Baraka | Email: <a href="mailto:philemonbaraka268@gmail.com" style="color:#f4b41a;">philemonbaraka268@gmail.com</a></p>
+</footer>
+
+<!-- WhatsApp & Phone Buttons -->
+<a id="whatsappBtn" href="https://wa.me/254713899663?text=Hello%20JAPGM,%20I%20want%20to%20chat%20with%20you" target="_blank">
+    💬 Chat on WhatsApp
+</a>
+
+<a id="phoneBtn" href="tel:0713899663">
+    📞 Call Us
+</a>
+
+<!-- Guided Tour Bot -->
+<div id="tourBotBtn">🤖 Start Tour</div>
+<div id="tourTooltip"></div>
+
+<script>
+// Guided Tour with Highlight Only
+const tourBtn = document.getElementById('tourBotBtn');
+const tooltip = document.getElementById('tourTooltip');
+
+const tourSteps = [
+    { id: 'about', message: "Welcome to JAPGM Construction! Let's start with who we are." },
+    { id: 'services', message: "Here are our wide range of services for all your construction needs." },
+    { id: 'tips', message: "Check out these helpful construction tips from our experts." },
+    { id: 'why', message: "Why choose JAPGM? Here's why clients trust us worldwide." },
+    { id: 'map', message: "Our office is located here. Come visit us in Malindi!" },
+    { id: 'contact', message: "Finally, contact us anytime via phone or email." },
+];
+
+let step = 0;
+
+function startTour() {
+    step = 0; // always start fresh
+    nextStep();
+}
+
+function nextStep() {
+    if(step >= tourSteps.length) {
+        tooltip.textContent = "🎉 You're all set! Explore the site freely now.";
+        setTimeout(() => { tooltip.style.display = 'none'; }, 5000);
+        return;
+    }
+
+    const current = tourSteps[step];
+    const el = document.getElementById(current.id);
+
+    // Scroll to section
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    // Highlight section
+    el.classList.add('highlight');
+
+    // Show tooltip
+    tooltip.style.display = 'block';
+    tooltip.textContent = current.message;
+
+    // After 3 seconds, remove highlight and go next
+    setTimeout(() => {
+        el.classList.remove('highlight');
+        step++;
+        nextStep();
+    }, 3000);
+}
+
+tourBtn.addEventListener('click', startTour);
+</script>
+
+</body>
+</html
